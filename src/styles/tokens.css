@@ -1,0 +1,67 @@
+/* Fontes: subconjunto latino, carregado localmente (sem requisições externas). */
+@font-face { font-family: 'Cardo'; src: url('/fonts/cardo.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cardo'; src: url('/fonts/cardo-italic.woff') format('woff'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Montserrat'; src: url('/fonts/montserrat.woff') format('woff'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/*
+ * Tema Pearl White (padrão). Cada tema redefine apenas as variáveis abaixo;
+ * todo o restante do CSS lê delas, então a troca é uma transição de cores.
+ */
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-2: #edE6da;
+  --champagne: #e8ddc8;
+  --text: #242321;
+  --muted: #77736d;
+  --gold: #b69a65;
+  --gold-soft: #d9c79d;
+  --gold-text: #8a7140;
+  --line: rgba(36, 35, 33, 0.13);
+  --line-strong: rgba(36, 35, 33, 0.3);
+  --veil: rgba(250, 249, 246, 0.82);
+  --shade: rgba(36, 35, 33, 0.38);
+  --on-accent: #faf9f6;
+  --accent-bg: #242321;
+  --danger: #8f3b32;
+
+  --serif: 'Cardo', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --header-h: 76px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --max: 1440px;
+  color-scheme: light;
+}
+
+:root[data-theme='ivory'] {
+  --bg: #f6f0e2; --surface: #fbf7ec; --surface-2: #e9dfc8; --champagne: #ddcfb3;
+  --text: #2b2519; --muted: #756b58; --gold: #9a7b43; --gold-soft: #c4a96d; --gold-text: #7a5f2c;
+  --line: rgba(43, 37, 25, 0.15); --line-strong: rgba(43, 37, 25, 0.32); --veil: rgba(246, 240, 226, 0.84);
+  --on-accent: #f6f0e2; --accent-bg: #2b2519;
+}
+:root[data-theme='champagne'] {
+  --bg: #f1e7d4; --surface: #f8f1e2; --surface-2: #e5d6b8; --champagne: #e0cfae;
+  --text: #2a241a; --muted: #70654f; --gold: #a8863f; --gold-soft: #cfb677; --gold-text: #7d6025;
+  --line: rgba(42, 36, 26, 0.16); --line-strong: rgba(42, 36, 26, 0.34); --veil: rgba(241, 231, 212, 0.84);
+  --on-accent: #f8f1e2; --accent-bg: #2a241a;
+}
+:root[data-theme='rose'] {
+  --bg: #fbf4f2; --surface: #fffaf8; --surface-2: #f1ddd6; --champagne: #efd9d3;
+  --text: #2d2421; --muted: #7d6a64; --gold: #b98a6a; --gold-soft: #dcb99f; --gold-text: #8c5f42;
+  --line: rgba(45, 36, 33, 0.14); --line-strong: rgba(45, 36, 33, 0.3); --veil: rgba(251, 244, 242, 0.84);
+  --on-accent: #fbf4f2; --accent-bg: #2d2421;
+}
+:root[data-theme='midnight'] {
+  --bg: #0e0d0c; --surface: #171512; --surface-2: #23201b; --champagne: #2c2820;
+  --text: #f1ece2; --muted: #a49d8f; --gold: #c9a96a; --gold-soft: #e3cb97; --gold-text: #d7b878;
+  --line: rgba(241, 236, 226, 0.14); --line-strong: rgba(241, 236, 226, 0.32); --veil: rgba(14, 13, 12, 0.8);
+  --shade: rgba(0, 0, 0, 0.6); --on-accent: #0e0d0c; --accent-bg: #e3cb97; --danger: #e08a7d;
+  color-scheme: dark;
+}
+
+/* Troca de tema com transição suave de cores (apenas propriedades de cor) */
+body, .header, .card__text, .drawer, .modal, .popover, .field input, .field textarea, select, .btn, .chip, .summary, .footer,
+.search, .mega, .tag, .filters__panel, .stage, .viewer__canvas, .mirror, .options label, .band__card, .editorial__text {
+  transition: background-color 0.55s var(--ease), color 0.55s var(--ease), border-color 0.55s var(--ease);
+}
