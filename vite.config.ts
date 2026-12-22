@@ -1,9 +1,10 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-// GitHub Pages serve o projeto em https://SEU_USUARIO.github.io/luce-e-lusso/
+const repo = process.env.GITHUB_REPOSITORY?.split('/')[1];
+
 export default defineConfig({
-  base: '/luce-e-lusso/',
+  base: repo ? `/${repo}/` : '/luce-e-lusso/',
   plugins: [react()],
   build: {
     target: ['es2019', 'chrome80', 'safari13', 'firefox78'],
